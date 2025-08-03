@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Giao dịch</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="top-navbar">
+        <div class="container-fluid d-flex justify-content-between align-items-center">
+            <div class="logo-title">
+                Trường Đại học Thủy lợi
+            </div>
+            <div class="d-flex align-items-center">
+                <nav class="main-nav">
+                    <a href="#" class="nav-item active">Trang chủ</a>
+                    <a href="#" class="nav-item">Quản lý cửa hàng</a>
+                </nav>
+                <form class="form-inline ml-3">
+                    <input class="form-control form-control-sm mr-sm-2" type="search" placeholder="Nhập nội dung tìm kiếm">
+                    <button class="btn btn-success btn-sm my-2 my-sm-0" type="submit">TÌM KIẾM</button>
+                </form>
+            </div>
+        </div>
+    </header>
+
+    <div class="container-fluid mt-4">
+        <div class="table-wrapper">
+            <div class="action-bar">
+                <div class="action-buttons-group">
+                    <button class="btn btn-primary" data-toggle="modal" data-target="#addTransactionModal"><i class="fa fa-plus-circle"></i> THÊM</button>
+                    <button class="btn btn-secondary"><i class="fa fa-file-export"></i> XUẤT RA FILE</button>
+                </div>
+                <div class="filter-search">
+                     <div class="input-group">
+                        <div class="input-group-prepend">
+                            <button class="btn btn-light" type="button"><i class="fa fa-chevron-right"></i></button>
+                        </div>
+                        <input type="text" class="form-control" placeholder="Tìm kiếm giao dịch">
+                        <div class="input-group-append">
+                            <button class="btn btn-light" type="button"><i class="fa fa-search"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="results-per-page">
+                    <label>Kết quả</label>
+                    <select class="form-control form-control-sm">
+                        <option>5</option>
+                        <option>10</option>
+                        <option>20</option>
+                    </select>
+                </div>
+            </div>
+            <table class="table table-bordered table-hover">
+                 <thead class="thead-dark">
+                    <tr>
+                        <th class="text-center"><span>×</span></th>
+                        <th>Hành động</th>
+                        <th>ID <i class="fa fa-sort"></i></th>
+                        <th>Khách hàng <i class="fa fa-sort"></i></th>
+                        <th>Nhân viên <i class="fa fa-sort"></i></th>
+                        <th>Số tiền <i class="fa fa-sort"></i></th>
+                        <th>Ngày mua <i class="fa fa-sort"></i></th>
+                    </tr>
+                </thead>
+                <tbody id="transaction-table-body">
+                </tbody>
+            </table>
+             <div class="delete-selected-bar">
+                 <button class="btn btn-danger"><i class="fa fa-times-circle"></i> DELETE SELECTED RECORDS</button>
+            </div>
+            <div class="table-footer">
+                <nav>
+                    <ul class="pagination">
+                        <li class="page-item disabled"><a class="page-link" href="#">Trang</a></li>
+                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item"><a class="page-link" href="#">4</a></li>
+                        <li class="page-item"><a class="page-link" href="#">5</a></li>
+                        <li class="page-item"><a class="page-link" href="#">6</a></li>
+                        <li class="page-item"><a class="page-link" href="#"><i class="fa fa-chevron-right"></i></a></li>
+                        <li class="page-item"><a class="page-link" href="#"><i class="fa fa-step-forward"></i></a></li>
+                    </ul>
+                </nav>
+                 <div class="results-info">
+                    Kết quả 1 trong 20 trang
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer class="main-footer">
+        <div class="container-fluid">
+            <h5>TRƯỜNG ĐẠI HỌC THỦY LỢI</h5>
+            <p>Địa chỉ: 175 Tây Sơn, Đống Đa, Hà Nội</p>
+            <p>Điện thoại: (024) 38522201 - Fax: (024) 35633351</p>
+            <p>Email: <a href="mailto:phonghcth@tlu.edu.vn">phonghcth@tlu.edu.vn</a></p>
+        </div>
+    </footer>
+    <div class="modal fade" id="addTransactionModal" tabindex="-1" role="dialog">
+       <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <form id="add-transaction-form">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Thêm giao dịch</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">×</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label for="customer-name">Khách hàng</label>
+                            <input type="text" class="form-control" id="customer-name" name="customer">
+                        </div>
+                        <div class="form-group">
+                            <label for="employee-name">Nhân viên</label>
+                            <input type="text" class="form-control" id="employee-name" name="employee">
+                        </div>
+                        <div class="form-group">
+                            <label for="amount">Số tiền</label>
+                            <input type="number" class="form-control" id="amount" name="amount">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Hủy</button>
+                        <button type="submit" class="btn btn-success">Thêm</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.3/dist/jquery.validate.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
